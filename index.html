@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Cerita Kita Berdua — Editorial Scrapbook & Mixtape</title>
+  
+  <!-- Google Fonts: Fraunces (Editorial Serif hangat), Plus Jakarta Sans (Teks bersih), Caveat (Tulisan tangan polaroid) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            butter: {
+              50: '#FFFDF7',
+              100: '#FFF7D6',
+              200: '#FBEBA8',
+              300: '#F5DA78',
+            },
+            blush: {
+              100: '#FDECEF',
+              200: '#F9C5D1',
+              300: '#F29EB2',
+              400: '#E07A91',
+            },
+            sage: {
+              100: '#EDF2EA',
+              300: '#A3B899',
+              500: '#768E6B',
+            },
+            espresso: {
+              600: '#7A6558',
+              800: '#4A3B32',
+              900: '#332720',
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tekstur Kertas Jurnal Hangat & Halus */
+    body {
+      background-color: #FFF7D6;
+      background-image: 
+        radial-gradient(rgba(224, 122, 145, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(163, 184, 153, 0.16) 1px, #FFF7D6 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #4A3B32;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       1. INTRO OVERLAY: 3D MEMORY TUNNEL (Menembus Lorong Kenangan)
+       ========================================================= */
+    #introTunnelOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #FFFDF7 0%, #FFF7D6 55%, #F9C5D1 100%);
+      perspective: 900px;
+      overflow: hidden;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #introTunnelOverlay.tunnel-finished {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tunnel-stage {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tunnel-card {
+      position: absolute;
+      width: 140px;
+      height: 175px;
+      background: #FFFDF7;
+      padding: 8px 8px 24px 8px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(74, 59, 50, 0.15);
+      border: 1.5px solid rgba(224, 122, 145, 0.4);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: zoomThroughTunnel 3.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @media (min-width: 640px) {
+      .tunnel-card {
+        width: 185px;
+        height: 225px;
+        padding: 10px 10px 30px 10px;
+      }
+    }
+
+    @keyframes zoomThroughTunnel {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--tx), var(--ty), -1100px) rotate(var(--rot)) scale(0.4);
+      }
+      20% {
+        opacity: 0.95;
+      }
+      75% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--tx) * 2.6), calc(var(--ty) * 2.6), 480px) rotate(calc(var(--rot) * 1.6)) scale(1.35);
+      }
+    }
+
+    /* =========================================================
+       2. EDITORIAL SCRAPBOOK CARDS & POLAROIDS
+       ========================================================= */
+    .scrapbook-sheet {
+      background-color: #FFFDF7;
+      border: 1.5px solid rgba(74, 59, 50, 0.14);
+      border-radius: 28px;
+      box-shadow: 0 14px 36px -8px rgba(74, 59, 50, 0.08), 0 4px 12px -2px rgba(224, 122, 145, 0.12);
+    }
+
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 10px 10px 16px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(74, 59, 50, 0.12);
+      box-shadow: 0 8px 20px rgba(74, 59, 50, 0.07);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 14px 28px rgba(224, 122, 145, 0.22);
+    }
+
+    /* Selotip Washi Tape Dekoratif */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 76px;
+      height: 22px;
+      background: rgba(249, 197, 209, 0.72);
+      border-left: 1px dashed rgba(255,255,255,0.7);
+      border-right: 1px dashed rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .washi-sage {
+      background: rgba(163, 184, 153, 0.65);
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    /* Piringan Hitam (Vinyl) & Equalizer */
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinDisc 4.5s linear infinite;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-playing span {
+      animation: eqPulse 0.6s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .eq-playing span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-playing span:nth-child(3) { animation-delay: 0.3s; }
+    .eq-playing span:nth-child(4) { animation-delay: 0.1s; }
+
+    /* Scroll Reveal Halus */
+    .chapter-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chapter-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sembunyikan scrollbar horizontal pada navigasi chapter di HP */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-espresso-900 pb-28">
+
+  <!-- Input File Tersembunyi untuk Ganti Foto/Video Asli dari Galeri HP/Laptop -->
+  <input type="file" id="mediaPickerInput" accept="image/*,video/*" class="hidden">
+
+  <!-- =========================================================
+       INTRO OVERLAY: 3D MEMORY TUNNEL (Lorong Foto Kenangan)
+       ========================================================= -->
+  <div id="introTunnelOverlay" aria-label="Animasi Pembuka Lorong Kenangan">
+    <div class="tunnel-stage" id="tunnelStage">
+      <!-- Kartu polaroid 3D akan di-generate lewat JS dari kumpulan foto asli -->
+    </div>
+
+    <!-- Teks Tengah Lorong -->
+    <div class="relative z-20 h-full flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+      <span id="copyIntroBadge" class="inline-block bg-butter-50/90 backdrop-blur-sm text-blush-400 font-semibold text-xs tracking-widest uppercase px-4 py-1.5 rounded-full border border-blush-200 mb-3 shadow-sm">
+        Membuka Arsip Kenangan
+      </span>
+      <h2 id="copyIntroTitle" class="font-serif text-3xl sm:text-5xl font-bold text-espresso-900 drop-shadow-sm">
+        Menembus Waktu Berdua...
+      </h2>
+    </div>
+
+    <!-- Tombol Lewati Intro -->
+    <button onclick="finishIntroTunnel()"
+      class="fixed bottom-8 left-1/2 -translate-x-1/2 z-30 bg-butter-50/95 hover:bg-white text-espresso-800 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-espresso-800/20 shadow-md active:scale-95 transition-all cursor-pointer">
+      <span id="copyIntroSkip">Lewati Intro →</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       TOP BAR & NAVIGASI CEPAT (Mobile-Friendly)
+       ========================================================= -->
+  <nav class="sticky top-0 z-40 bg-butter-100/85 backdrop-blur-md border-b border-espresso-800/10">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#top" class="font-serif font-bold text-base sm:text-lg text-espresso-900 flex items-center gap-1.5 shrink-0">
+        <span class="text-blush-400">✿</span>
+        <span>Cerita Kita</span>
+      </a>
+
+      <!-- Tombol Mode Edit Foto & Teks -->
+      <div class="flex items-center gap-2">
+        <button id="toggleEditModeBtn" onclick="toggleEditMode()"
+          class="text-xs font-semibold px-3 py-1.5 rounded-full border transition-all flex items-center gap-1.5 cursor-pointer bg-butter-50 border-espresso-800/20 text-espresso-800 hover:bg-blush-100">
+          <span id="editModeIcon">✎</span>
+          <span id="editModeLabel">Mode Edit Semua Konten</span>
+        </button>
+
+        <button onclick="replayIntroTunnel()" title="Putar Ulang Lorong Kenangan"
+          class="text-xs font-semibold px-3 py-1.5 rounded-full bg-blush-100 hover:bg-blush-200 text-espresso-900 border border-blush-300/60 transition-all cursor-pointer">
+          ↻ Intro
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Pil Chapter (Bisa di-swipe horizontal di HP) -->
+    <div id="chapterNavPills" class="max-w-5xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+      <!-- Diisi otomatis via JS -->
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       HERO SECTION (Judul Utama Setelah Lorong Terbuka)
+       ========================================================= -->
+  <header id="top" class="relative pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 text-center max-w-3xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-blush-100 text-espresso-800 text-xs font-semibold px-4 py-1.5 rounded-full border border-blush-200 mb-5">
+      <span>🎞️</span>
+      <span id="copyHeroBadge">9 Bab Kenangan • 27 Foto & 2 Video First Date</span>
+    </div>
+
+    <h1 id="copyHeroTitle" class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-espresso-900 leading-[1.15] tracking-tight">
+      Potongan Cerita &amp; Lagu yang Selalu Bikin Ingat Kamu
+    </h1>
+
+    <p id="copyHeroDescription" class="mt-4 text-sm sm:text-base text-espresso-600 max-w-xl mx-auto leading-relaxed">
+      Setiap foto punya latar, outfit, dan lagu yang nemenin harinya. Geser pelan ke bawah, putar musik di tiap babnya, dan baca cerita kenapa momen-momen ini bisa terjadi.
+    </p>
+
+    <div class="mt-8">
+      <a href="#chapter-1" class="inline-flex items-center gap-2 bg-espresso-800 hover:bg-espresso-900 text-butter-50 text-xs sm:text-sm font-semibold px-6 py-3 rounded-full shadow-md transition-transform active:scale-95">
+        <span id="copyHeroCta">Mulai Buka Lembar Pertama</span>
+        <span>↓</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN TIMELINE: 9 CHAPTER KENANGAN TERKELOMPOK
+       ========================================================= -->
+  <main id="chaptersContainer" class="max-w-5xl mx-auto px-4 space-y-12 sm:space-y-16">
+    <!-- 9 Bab akan dirender dengan rapi oleh JavaScript -->
+  </main>
+
+  <!-- =========================================================
+       FOOTER PENUTUP
+       ========================================================= -->
+  <footer class="mt-20 px-4 text-center max-w-xl mx-auto">
+    <div class="scrapbook-sheet p-6 sm:p-8">
+      <p id="copyFooterNote" class="font-hand text-3xl text-blush-400 font-bold">To be continued...</p>
+      <h3 id="copyFooterTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso-900 mt-1">
+        Masih Banyak Halaman Kosong Buat Kita Isi Bareng
+      </h3>
+      <p id="copyFooterDescription" class="text-xs sm:text-sm text-espresso-600 mt-2 leading-relaxed">
+        Dari obrolan singkat pertama kali sampai jalan malam tanpa tujuan, terima kasih sudah jadi bagian paling seru di setiap harinya.
+      </p>
+      <button onclick="resetAllCustomizations()" class="mt-5 text-[11px] text-espresso-600 underline hover:text-blush-400 cursor-pointer">
+        Kembalikan semua konten ke pengaturan awal
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       STICKY MINI MUSIC PLAYER BAR (Nyaman untuk Jempol di HP)
+       ========================================================= -->
+  <div id="stickyPlayerBar" class="fixed bottom-3 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-50 bg-espresso-900/95 text-butter-50 backdrop-blur-md rounded-2xl px-4 py-3 shadow-2xl border border-blush-300/30 flex items-center justify-between gap-3 transition-transform duration-300 translate-y-28">
+    <div class="flex items-center gap-3 min-w-0">
+      <!-- Vinyl Mini -->
+      <div id="stickyVinyl" class="w-10 h-10 rounded-full bg-espresso-800 border-2 border-blush-300 flex items-center justify-center shrink-0">
+        <div class="w-3.5 h-3.5 rounded-full bg-butter-200"></div>
+      </div>
+      <div class="truncate">
+        <div id="stickyChapterTag" class="text-[10px] uppercase tracking-wider text-blush-200 font-semibold truncate">
+          Bab 01 • Mixtape Nostalgia
+        </div>
+        <div id="stickySongTitle" class="font-serif font-bold text-sm text-white truncate">
+          Pilih lagu di salah satu bab
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div id="stickyEq" class="flex items-end gap-0.5 h-4">
+        <span class="w-1 h-4 bg-blush-300 rounded-full"></span>
+        <span class="w-1 h-4 bg-blush-300 rounded-full"></span>
+        <span class="w-1 h-4 bg-blush-300 rounded-full"></span>
+        <span class="w-1 h-4 bg-blush-300 rounded-full"></span>
+      </div>
+      <button onclick="toggleCurrentAudio()" id="stickyPlayBtn"
+        class="bg-blush-300 hover:bg-blush-200 text-espresso-900 font-bold text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer">
+        ❚❚ Jeda
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-espresso-900 text-butter-50 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Perubahan tersimpan!
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: Data 9 Bab Kenangan (Langsung Terhubung ke File Asli!)
+       ========================================================= -->
+  <script>
+    const DEFAULT_CHAPTERS = [
+      {
+        id: 'chapter-1',
+        number: 'BAB 01',
+        badge: 'First Date & Awal Cerita 🎬',
+        title: 'Hari Pertama Jalan & Rekaman Grogi Berdua',
+        songTitle: 'First Spark — Music Box Lo-Fi',
+        songEra: 'Soundtrack Hari Pertama Kenalan',
+        audioSrc: '', // Opsional: isi nama file mp3 kamu jika ada, misal "lagu1.mp3"
+        melody: { tempo: 430, notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99] },
+        chapterStory: 'Semua berawal dari sini! Masih agak canggung tapi sok santai bikin video bareng pakai kaos garis-garis & topi terbalik, sampai akhirnya berani foto rangkulan hangat di dalam rumah.',
+        items: [
+          {
+            id: 'c1-v1',
+            type: 'video',
+            src: 'WhatsApp Video 2026-12-03 at 12.2gg4.04 PM.mp4',
+            caption: 'Take 1: Bikin Video Bareng Pertama Kali',
+            date: 'First Date • Clip #1',
+            outfitTag: 'Kaos Garis-Garis & Topi Terbalik',
+            whyItHappened: 'Niatnya cuma mau coba-coba ikutan tren gerakan tangan biar nggak canggung pas duduk berdua, eh malah diulang berkali-kali karena salah ketukan terus.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c1-v2',
+            type: 'video',
+            src: 'WhatsApp Video 2026-12-03 at 12.23.51 PM.mp4',
+            caption: 'Take 2: Akhirnya Kompak Juga!',
+            date: 'First Date • Clip #2',
+            outfitTag: 'Kaos Garis-Garis & Kaos Hitam',
+            whyItHappened: 'Setelah latihan beberapa kali sambil ketawa-ketawa, akhirnya jadi juga video kedua yang paling gemes buat disimpan.',
+            palette: ['#FFF7D6', '#FBEBA8']
+          },
+          {
+            id: 'c1-p1',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.14.05 PM.jpeg',
+            caption: 'Pelukan Hangat Setelah Capek Ketawa',
+            date: 'Indoor Memory • #01',
+            outfitTag: 'Atasan Garis-Garis & Polo Putih',
+            whyItHappened: 'Momen tenang setelah seharian ngobrol—rasanya langsung nyaman kayak udah kenal lama banget.',
+            palette: ['#EDF2EA', '#A3B899']
+          },
+          {
+            id: 'c1-p2',
+            type: 'image',
+            src: 'WhatsAefefpp Image 2026-12-03 at 12.23.07 PM.jpeg',
+            caption: 'Selfie Berdua di Dalam Ruangan',
+            date: 'First Date • #23',
+            outfitTag: 'Kardigan Mint & Atasan Marun',
+            whyItHappened: 'Satu lagi potret santai dari awal cerita kita, diambil saat sedang menikmati waktu berdua di dalam rumah.',
+            palette: ['#EDF2EA', '#A3B899']
+          },
+          {
+            id: 'c1-p3',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.23.10 PM.jpeg',
+            caption: 'Selfie dengan Topi Hitam',
+            date: 'First Date • #24',
+            outfitTag: 'Topi Hitam & Jaket Denim',
+            whyItHappened: 'Pose spontan dengan topi hitam yang jadi bagian dari kenangan awal kita.',
+            palette: ['#FFF7D6', '#F5DA78']
+          }
+        ]
+      },
+      {
+        id: 'chapter-2',
+        number: 'BAB 02',
+        badge: 'Masa Sekolah & Kelulusan 🎓',
+        title: 'Seragam Putih Biru & Buket Bunga Spesial',
+        songTitle: 'Schoolyard Bells — Nostalgia Piano',
+        songEra: 'Soundtrack Masa Sekolah',
+        audioSrc: '',
+        melody: { tempo: 460, notes: [440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 523.25, 659.25] },
+        chapterStory: 'Dari pose konyol di depan tembok kuning sekolah sampai hari kelulusan bawa buket bunga dan kalung medali—saksi perjalanan tumbuh bareng dari masa sekolah.',
+        items: [
+          {
+            id: 'c2-p1',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 1yu2.14.06 PM.jpeg',
+            caption: 'Pose Kacamata Jari di Tembok Sekolah',
+            date: 'Masa Sekolah • #02',
+            outfitTag: 'Seragam Abu-Abu & Kaos Hitam',
+            whyItHappened: 'Iseng foto sebelum pulang sekolah di depan dinding kuning legendaris, gaya andalan biar nggak kelihatan mati gaya.',
+            palette: ['#FFF7D6', '#F5DA78']
+          },
+          {
+            id: 'c2-p2',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.14.78o09 PM.jpeg',
+            caption: 'Hari Kelulusan di Bawah Pohon Rindang',
+            date: 'Graduation Day • #03',
+            outfitTag: 'Seragam Sekolah & Buket Abu-Pink',
+            whyItHappened: 'Bawa buket bunga dan medali kelulusan di tengah lapangan sekolah—salah satu momen paling bangga bisa foto bareng di hari penting ini.',
+            palette: ['#EDF2EA', '#A3B899']
+          },
+          {
+            id: 'c2-p3',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.14.06 PM.jpeg',
+            caption: 'Seragam Penuh Stiker & Bunga Warna-Warni',
+            date: 'Graduation Celebration • #04',
+            outfitTag: 'Putih Abu-Abu & Buket Bunga Cerah',
+            whyItHappened: 'Habis coret-coret dan tempel stiker lucu di baju, lanjut foto di depan tembok sekolah sambil pegang buket bunga matahari & lily pink.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c2-p4',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 gnfgat 12.23.07 PM.jpeg',
+            caption: 'Selfie Berdua dengan Hijab Pink',
+            date: 'Kenangan Bersama • #25',
+            outfitTag: 'Atasan Cokelat & Hijab Pink',
+            whyItHappened: 'Potret santai berdua yang ikut melengkapi album kenangan kita.',
+            palette: ['#FDECEF', '#F9C5D1']
+          }
+        ]
+      },
+      {
+        id: 'chapter-3',
+        number: 'BAB 03',
+        badge: 'Jajan & Depan Minimarket 🏪',
+        title: 'Selfie Dadakan Sambil Nunggu Jajan',
+        songTitle: 'Corner Store Soda — Indie Acoustic',
+        songEra: 'Soundtrack Jajan Sore',
+        audioSrc: '',
+        melody: { tempo: 390, notes: [587.33, 659.25, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88] },
+        chapterStory: 'Nggak perlu tempat mahal, duduk di depan minimarket dekat tumpukan galon aja tetap jadi spot foto favorit kalau bareng kamu.',
+        items: [
+          {
+            id: 'c3-p1',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at wegws12.24.04 PM.jpeg',
+            caption: 'Hoodie Krem & Peace Sign!',
+            date: 'Depan Minimarket • #05',
+            outfitTag: 'Hoodie Krem & Kaos Hitam MDRE',
+            whyItHappened: 'Lagi nungguin minuman dingin sambil berteduh, kupluk hoodie langsung dinaikin biar gemes pas selfie berdua.',
+            palette: ['#FFF7D6', '#FBEBA8']
+          },
+          {
+            id: 'c3-p2',
+            type: 'image',
+            src: 'WhatsApp Image 2026-gggggggg12-03 at 12.23.40 PM.jpeg',
+            caption: 'Close-Up Sebelum Masuk Toko',
+            date: 'Depan Minimarket • #06',
+            outfitTag: 'Hoodie Krem & Kaos Hitam',
+            whyItHappened: 'Cahaya depan minimarket lagi bagus-bagusnya, jadi sayang banget kalau nggak dijepret sekali lagi.',
+            palette: ['#FDECEF', '#F29EB2']
+          },
+          {
+            id: 'c3-p3',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.23.16nn PM.jpeg',
+            caption: 'Mode Malu-Malu Nutupin Muka',
+            date: 'Teras Minimarket • #07',
+            outfitTag: 'Hijab Cokelat & Kaos Hitam',
+            whyItHappened: 'Tiba-tiba kamera diarahkan pas belum siap, jadinya nutupin muka pakai kerudung sambil senyum-senyum.',
+            palette: ['#EDF2EA', '#A3B899']
+          },
+          {
+            id: 'c3-p4',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.2nnn3.23 PM.jpeg',
+            caption: 'Selfie Santai di Bawah Kanopi',
+            date: 'Jajan Sore • #26',
+            outfitTag: 'Kaos Putih & Hijab Abu-Abu',
+            whyItHappened: 'Sempat berhenti sebentar di bawah kanopi untuk mengabadikan selfie santai ini.',
+            palette: ['#EDF2EA', '#A3B899']
+          }
+        ]
+      },
+      {
+        id: 'chapter-4',
+        number: 'BAB 04',
+        badge: 'Kafe & Cermin Kisi Kayu 🪞',
+        title: 'Mirror Selfie Wajib Sebelum Pesanan Datang',
+        songTitle: 'Wooden Mirror Waltz — Warm Keys',
+        songEra: 'Soundtrack Nongkrong Kafe',
+        audioSrc: '',
+        melody: { tempo: 440, notes: [392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 440.00, 392.00] },
+        chapterStory: 'Aturan tidak tertulis setiap kali ketemu cermin besar beraksen kayu: wajib berhenti sebentar buat mirror selfie dengan casing HP beruang lucu.',
+        items: [
+          {
+            id: 'c4-p1',
+            type: 'image',
+            src: 'WhasgsgtsApp Image 2026-12-03 at 12.23.39 PM.jpeg',
+            caption: 'Senyum Manis di Cermin Resto',
+            date: 'Kafe Kisi Kayu • #08',
+            outfitTag: 'Atasan Putih Renda & Kaos Cokelat Topi NY',
+            whyItHappened: 'Baru sampai di tempat makan dan langsung nemu spot cermin yang pencahayaannya hangat banget.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c4-p2',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.23.ffgdg38 PM.jpeg',
+            caption: 'Candid Saling Lirik di Depan Kaca',
+            date: 'Kafe Kisi Kayu • #09',
+            outfitTag: 'Atasan Putih & Topi NY Hitam',
+            whyItHappened: 'Jepretan kedua pas lagi saling lirik-lirikan sebelum lanjut cari tempat duduk.',
+            palette: ['#FFF7D6', '#F5DA78']
+          }
+        ]
+      },
+      {
+        id: 'chapter-5',
+        number: 'BAB 05',
+        badge: 'Lima Kisah Kopi & Jenico 🌿',
+        title: 'Kencan Pegunungan & Celana Pink Favorit',
+        songTitle: 'Breeze at Lima Kisah Kopi — Pastel Guitar',
+        songEra: 'Soundtrack Trip Pegunungan',
+        audioSrc: '',
+        melody: { tempo: 410, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33] },
+        chapterStory: 'Jalan-jalan ke tempat bernuansa taman pegunungan dan cermin outdoor berlatar langit biru & bunga bougenville. Outfit kita kompak banget di hari ini!',
+        items: [
+          {
+            id: 'c5-p1',
+            type: 'image',
+            src: 'WhatsApp Image 20ng26-12-03 at 12.23.12 PM.jpeg',
+            caption: 'Duduk Santai Berlatar Bukit Hijau',
+            date: 'Lima Kisah Kopi • #10',
+            outfitTag: 'Polo Marun Sweater Krem & Celana Pink Motif',
+            whyItHappened: 'Udara pegunungan yang sejuk bikin betah duduk lama di meja outdoor sambil naruh tas pink di tengah meja.',
+            palette: ['#EDF2EA', '#A3B899']
+          },
+          {
+            id: 'c5-p2',
+            type: 'image',
+            src: 'WhatsApp Imagnge 2026-12-03 at 12.23.14 PM.jpeg',
+            caption: 'Cermin Taman "Lima Kisah Kopi Sa\'iling"',
+            date: 'Taman Kafe • #11',
+            outfitTag: 'Polo Marun & Celana Pink Pastel',
+            whyItHappened: 'Pose ceria angkat satu kaki di depan cermin lengkung taman yang memantulkan pohon hijau & langit berawan.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c5-p3',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-gsgs03 at 12.23.39 PM.jpeg',
+            caption: 'Cermin "JENICO" & Bunga Bougenville',
+            date: 'Outdoor Spot • #12',
+            outfitTag: 'Hijab Krem Rok Pink & Kaos Cokelat',
+            whyItHappened: 'Nemu cermin tinggi di sebelah tanaman bunga bougenville warna pink-oranye yang langsung nyatu sama warna baju kita.',
+            palette: ['#FFF7D6', '#FBEBA8']
+          },
+          {
+            id: 'c5-p4',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.23.1ewfwe2 PM.jpeg',
+            caption: 'Selfie Santai dengan Polo Marun',
+            date: 'Lima Kisah Kopi • #27',
+            outfitTag: 'Polo Marun & Atasan Putih',
+            whyItHappened: 'Satu lagi selfie santai dengan outfit marun-putih di sela-sela jalan-jalan.',
+            palette: ['#FDECEF', '#F9C5D1']
+          }
+        ]
+      },
+      {
+        id: 'chapter-6',
+        number: 'BAB 06',
+        badge: 'Sore Berkacamata 👓',
+        title: 'Cahaya Golden Hour & Kacamata Kembaran',
+        songTitle: 'Golden Hour Glasses — Warm Lo-Fi',
+        songEra: 'Soundtrack Sore Menjelang Magrib',
+        audioSrc: '',
+        melody: { tempo: 470, notes: [349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00] },
+        chapterStory: 'Pas matahari sore lagi turun rendah dan mantul di lensa kacamata hitam kita—langsung ambil selfie jarak dekat mumpung cahayanya cantik banget.',
+        items: [
+          {
+            id: 'c6-p1',
+            type: 'image',
+            src: 'WhatsApp Imaghdege 2026-12-03 at 12.23.36 PM.jpeg',
+            caption: 'Sinar Matahari Sore di Lensa Kacamata',
+            date: 'Golden Hour • #13',
+            outfitTag: 'Kacamata Hitam, Polo Marun & Kaos Hitam',
+            whyItHappened: 'Lagi berteduh di bawah kanopi sore hari, cahaya matahari masuk pas banget ke wajah bikin hasil fotonya hangat.',
+            palette: ['#FFF7D6', '#F5DA78']
+          },
+          {
+            id: 'c6-p2',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03hdeh at 12.23.36 PM.jpeg',
+            caption: 'Angle Miring Biar Makin Estetik',
+            date: 'Golden Hour • #14',
+            outfitTag: 'Kacamata Frame Tebal & Polo Marun',
+            whyItHappened: 'Coba ambil angle miring biar langit sore di belakang ikut masuk ke dalam frame.',
+            palette: ['#FDECEF', '#F29EB2']
+          }
+        ]
+      },
+      {
+        id: 'chapter-7',
+        number: 'BAB 07',
+        badge: 'Pita Putih & Gelang Couple 🎀',
+        title: 'Detail Kecil yang Bikin Senyum Seharian',
+        songTitle: 'Ribbon & Silver Bracelet — Music Box',
+        songEra: 'Soundtrack Jalan Santai',
+        audioSrc: '',
+        melody: { tempo: 380, notes: [659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 659.25, 523.25] },
+        chapterStory: 'Hari di mana pita rambut putih ketemu kardigan rajut krem, tas selempang merah mencolok, dan gelang rantai silver kembaran kita yang difoto dari dekat.',
+        items: [
+          {
+            id: 'c7-p1',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 at 12.23.3dsgsg5 PM.jpeg',
+            caption: 'Pita Rambut Putih & Senyum Merem Gemes',
+            date: 'Outdoor Cafe • #15',
+            outfitTag: 'Kardigan Rajut Krem & Tas Selempang Merah',
+            whyItHappened: 'Angin sore lagi sepoi-sepoi bikin pita rambut berkibar pelan pas lagi jalan di area kafe outdoor.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c7-p2',
+            type: 'image',
+            src: 'WhatsApggp Image 2026-12-03 at 12.23.34 PM.jpeg',
+            caption: 'Pamer Gelang Couple Silver Kita!',
+            date: 'Detail Memory • #16',
+            outfitTag: 'Gelang Rantai Silver Kembar',
+            whyItHappened: 'Sengaja foto close-up pergelangan tangan buat ngabadiin gelang couple kita di bawah sinar matahari siang.',
+            palette: ['#EDF2EA', '#A3B899']
+          }
+        ]
+      },
+      {
+        id: 'chapter-8',
+        number: 'BAB 08',
+        badge: 'Balkon Senja & Jaket Denim 🌅',
+        title: 'Dari Langit Senja ke Ekspresi Lucu Jarak Dekat',
+        songTitle: 'Rooftop Clouds & Denim — Chill Beat',
+        songEra: 'Soundtrack Sore ke Malam',
+        audioSrc: '',
+        melody: { tempo: 420, notes: [493.88, 587.33, 659.25, 739.99, 659.25, 587.33, 493.88, 440.00] },
+        chapterStory: 'Mulai dari foto di balkon dengan pemandangan kolam & langit senja berawan, dilanjut sesi selfie jarak dekat dengan jaket denim biru & atasan mint.',
+        items: [
+          {
+            id: 'c8-p1',
+            type: 'image',
+            src: 'WhatsApp Igdmage 2026-12-03 at 12.23.24 PM.jpeg',
+            caption: 'Mirror Selfie Balkon Pemandangan Kolam',
+            date: 'Senja di Balkon • #17',
+            outfitTag: 'Atasan Putih Rok Denim & Setelan Krem',
+            whyItHappened: 'Nemu kaca besar di balkon lantai atas dengan pantulan langit sore dan suasana ramai di bawah.',
+            palette: ['#FFF7D6', '#FBEBA8']
+          },
+          {
+            id: 'c8-p2',
+            type: 'image',
+            src: 'WhatsApp Image 2026drgdg-12-03 at 12.23.23 PM.jpeg',
+            caption: 'Langit Senja Berawan di Belakang Kita',
+            date: 'Balkon Outdoor • #18',
+            outfitTag: 'Atasan Putih & Kemeja Krem Tas Merah',
+            whyItHappened: 'Warna langit senja keemasan di balik awan kelabu bikin suasana sore itu kerasa tenang banget.',
+            palette: ['#FDECEF', '#F9C5D1']
+          },
+          {
+            id: 'c8-p3',
+            type: 'image',
+            src: 'WhatsApp Image 202erhe6-12-03 at 12.23.11 PM.jpeg',
+            caption: 'Mode Komuk Lucu & Pose Mikir Estetik',
+            date: 'Indoor Close-Up • #19',
+            outfitTag: 'Jaket Denim Biru & Atasan Rajut Mint',
+            whyItHappened: 'Kalau udah pegang kamera jarak dekat, pasti ada aja pose muka ngakak sebelum balik ke pose manis.',
+            palette: ['#EDF2EA', '#A3B899']
+          }
+        ]
+      },
+      {
+        id: 'chapter-9',
+        number: 'BAB 09',
+        badge: 'Jalan Malam & Bandana Kembar 🌙',
+        title: 'Petualangan Malam Pakai Bandana Hitam',
+        songTitle: 'Midnight Paisley Ride — Night Synth',
+        songEra: 'Soundtrack Jalan Malam',
+        audioSrc: '',
+        melody: { tempo: 490, notes: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 349.23, 329.63] },
+        chapterStory: 'Menutup rangkaian cerita dengan suasana malam hari—pakai masker bandana hitam motif paisley kembaran di bawah lampu jalan yang hangat.',
+        items: [
+          {
+            id: 'c9-p1',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-0hgergrg3 at 12.23.38 PM.jpeg',
+            caption: 'Duo Bandana Hitam di Malam Hari',
+            date: 'Night Out • #20',
+            outfitTag: 'Masker Bandana Paisley Hitam Kembar',
+            whyItHappened: 'Biar kompak pas keluar malam kena angin, kita pakai bandana hitam yang sama sambil selfie di bawah lampu jalan.',
+            palette: ['#332720', '#E07A91']
+          },
+          {
+            id: 'c9-p2',
+            type: 'image',
+            src: 'WhatsApp Imgdhage 2026-12-03 at 12.23.37 PM.jpeg',
+            caption: 'Candid Sandaran Santai di Malam Hari',
+            date: 'Night Vibes • #21',
+            outfitTag: 'Kaos Putih "Beautiful Confusion"',
+            whyItHappened: 'Momen istirahat sebentar di tengah malam setelah muter-muter cari angin segar.',
+            palette: ['#4A3B32', '#F9C5D1']
+          },
+          {
+            id: 'c9-p3',
+            type: 'image',
+            src: 'WhatsApp Image 2026-12-03 hdehhat 12.23.36 PM.jpeg',
+            caption: 'Close-Up Malam Sebelum Pulang',
+            date: 'Late Night • #22',
+            outfitTag: 'Kaos "Beautiful Confusion" & Suasana Malam',
+            whyItHappened: 'Foto penutup sebelum pulang ke rumah masing-masing—capek tapi hatinya penuh.',
+            palette: ['#4A3B32', '#A3B899']
+          }
+        ]
+      }
+    ];
+
+    // State Aplikasi
+    const DEFAULT_PAGE_COPY = {
+      introBadge: 'Membuka Arsip Kenangan',
+      introTitle: 'Menembus Waktu Berdua...',
+      introSkip: 'Lewati Intro →',
+      heroBadge: '9 Bab Kenangan • 27 Foto & 2 Video First Date',
+      heroTitle: 'Potongan Cerita & Lagu yang Selalu Bikin Ingat Kamu',
+      heroDescription: 'Setiap foto punya latar, outfit, dan lagu yang nemenin harinya. Geser pelan ke bawah, putar musik di tiap babnya, dan baca cerita kenapa momen-momen ini bisa terjadi.',
+      heroCta: 'Mulai Buka Lembar Pertama',
+      footerNote: 'To be continued...',
+      footerTitle: 'Masih Banyak Halaman Kosong Buat Kita Isi Bareng',
+      footerDescription: 'Dari obrolan singkat pertama kali sampai jalan malam tanpa tujuan, terima kasih sudah jadi bagian paling seru di setiap harinya.'
+    };
+
+    function loadPageCopy() {
+      const savedCopy = JSON.parse(localStorage.getItem('kita_page_copy_v1'));
+      return savedCopy && typeof savedCopy === 'object'
+        ? { ...DEFAULT_PAGE_COPY, ...savedCopy }
+        : { ...DEFAULT_PAGE_COPY };
+    }
+
+    function loadChaptersData() {
+      const savedChapters = JSON.parse(localStorage.getItem('kita_scrapbook_v2'));
+      if (!Array.isArray(savedChapters)) return DEFAULT_CHAPTERS;
+
+      const mergedChapters = DEFAULT_CHAPTERS.map(defaultChapter => {
+        const savedChapter = savedChapters.find(chapter => chapter.id === defaultChapter.id);
+        if (!savedChapter) return defaultChapter;
+
+        const savedItems = Array.isArray(savedChapter.items) ? savedChapter.items : [];
+        const items = defaultChapter.items.map(defaultItem => {
+          const savedItem = savedItems.find(item => item.id === defaultItem.id);
+          return savedItem
+            ? {
+                ...defaultItem,
+                ...savedItem,
+                src: defaultItem.src,
+                type: savedItem.customMedia ? savedItem.type : defaultItem.type
+              }
+            : defaultItem;
+        });
+        const extraItems = savedItems.filter(item =>
+          !defaultChapter.items.some(defaultItem => defaultItem.id === item.id)
+        );
+
+        return { ...defaultChapter, ...savedChapter, items: [...items, ...extraItems] };
+      });
+
+      const extraChapters = savedChapters.filter(chapter =>
+        !DEFAULT_CHAPTERS.some(defaultChapter => defaultChapter.id === chapter.id)
+      );
+      return [...mergedChapters, ...extraChapters];
+    }
+
+    let chaptersData = loadChaptersData();
+    let pageCopy = loadPageCopy();
+    let customMediaMap = {};
+    let isEditMode = false;
+    let pendingTargetItemId = null;
+    let mediaDatabasePromise = null;
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function renderEditableField(value, className, handler, multiline) {
+      const safeValue = escapeHtml(value);
+      if (!isEditMode) return safeValue;
+
+      const editClass = ' bg-white border border-blush-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blush-300 w-full';
+      return multiline
+        ? `<textarea oninput="${handler}" rows="3" class="${className}${editClass}">${safeValue}</textarea>`
+        : `<input oninput="${handler}" value="${safeValue}" class="${className}${editClass}">`;
+    }
+
+    function renderPageCopy() {
+      const fields = [
+        ['IntroBadge', 'introBadge', 'updatePageCopy'],
+        ['IntroTitle', 'introTitle', 'updatePageCopy'],
+        ['IntroSkip', 'introSkip', 'updatePageCopy'],
+        ['HeroBadge', 'heroBadge', 'updatePageCopy'],
+        ['HeroTitle', 'heroTitle', 'updatePageCopy'],
+        ['HeroDescription', 'heroDescription', 'updatePageCopy'],
+        ['HeroCta', 'heroCta', 'updatePageCopy'],
+        ['FooterNote', 'footerNote', 'updatePageCopy'],
+        ['FooterTitle', 'footerTitle', 'updatePageCopy'],
+        ['FooterDescription', 'footerDescription', 'updatePageCopy']
+      ];
+
+      fields.forEach(([elementSuffix, key]) => {
+        const element = document.getElementById(`copy${elementSuffix}`);
+        if (!element) return;
+        const className = element.className;
+        element.innerHTML = renderEditableField(
+          pageCopy[key],
+          className,
+          `updatePageCopy('${key}', this.value)`,
+          key === 'heroDescription' || key === 'footerDescription'
+        );
+      });
+    }
+
+    function openMediaDatabase() {
+      if (mediaDatabasePromise) return mediaDatabasePromise;
+
+      mediaDatabasePromise = new Promise((resolve, reject) => {
+        const request = indexedDB.open('kita_scrapbook_media', 1);
+        request.onupgradeneeded = () => {
+          request.result.createObjectStore('media');
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      return mediaDatabasePromise;
+    }
+
+    async function loadStoredMedia() {
+      const database = await openMediaDatabase();
+      await new Promise((resolve, reject) => {
+        const transaction = database.transaction('media', 'readonly');
+        const request = transaction.objectStore('media').openCursor();
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) return;
+          customMediaMap[cursor.key] = URL.createObjectURL(cursor.value);
+          cursor.continue();
+        };
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      });
+
+      chaptersData.forEach(chapter => chapter.items.forEach(item => {
+        if (item.customMedia && !customMediaMap[item.id]) {
+          const defaultItem = DEFAULT_CHAPTERS
+            .flatMap(defaultChapter => defaultChapter.items)
+            .find(candidate => candidate.id === item.id);
+          item.customMedia = false;
+          if (defaultItem) item.type = defaultItem.type;
+        }
+      }));
+    }
+
+    function storeCustomMedia(itemId, file) {
+      return openMediaDatabase().then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction('media', 'readwrite');
+        transaction.objectStore('media').put(file, itemId);
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      }));
+    }
+
+    function clearStoredMedia() {
+      return openMediaDatabase().then(database => new Promise((resolve, reject) => {
+        const transaction = database.transaction('media', 'readwrite');
+        transaction.objectStore('media').clear();
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error);
+      }));
+    }
+
+    // 2. GENERATOR ILUSTRASI SVG (Fallback otomatis hanya jika file foto belum ada di folder)
+    function createIllustrativeArtwork(item) {
+      const [bg1, bg2] = item.palette || ['#FFF7D6', '#F9C5D1'];
+      const isVideo = item.type === 'video';
+      let iconCenter = isVideo
+        ? `<circle cx="200" cy="135" r="36" fill="#FFFDF7" stroke="#4A3B32" stroke-width="3"/><polygon points="192,120 218,135 192,150" fill="#E07A91" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/><text x="200" y="195" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" fill="#4A3B32">VIDEO FIRST DATE</text>`
+        : `<rect x="135" y="75" width="130" height="100" rx="16" fill="#FFFDF7" stroke="#4A3B32" stroke-width="2.5"/><circle cx="172" cy="108" r="12" fill="#F5DA78" stroke="#4A3B32" stroke-width="2"/><path d="M145 162 L178 128 L205 152 L226 134 L255 162 Z" fill="#A3B899" stroke="#4A3B32" stroke-width="2" stroke-linejoin="round"/><path d="M232 95 C232 89 240 89 240 95 C240 89 248 89 248 95 C248 103 240 109 240 109 C240 109 232 103 232 95 Z" fill="#E07A91"/>`;
+
+      return `
+        <svg viewBox="0 0 400 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="280" fill="url(#grad-${item.id})"/>
+          ${iconCenter}
+          <text x="200" y="232" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="600" font-size="11" fill="#4A3B32" opacity="0.85">${item.src}</text>
+        </svg>
+      `;
+    }
+
+    // 3. RENDER 3D MEMORY TUNNEL (Langsung Memakai Foto Asli!)
+    function buildIntroTunnel() {
+      const stage = document.getElementById('tunnelStage');
+      stage.innerHTML = '';
+
+      const allItems = chaptersData.flatMap(ch => ch.items).filter(item => item.type === 'image');
+      const positions = [
+        { tx: '-140px', ty: '-110px', rot: '-12deg' },
+        { tx: '145px',  ty: '-95px',  rot: '10deg' },
+        { tx: '-155px', ty: '105px',  rot: '8deg' },
+        { tx: '140px',  ty: '115px',  rot: '-11deg' },
+        { tx: '0px',    ty: '-155px', rot: '4deg' },
+        { tx: '-185px', ty: '0px',    rot: '-7deg' },
+        { tx: '185px',  ty: '5px',    rot: '9deg' },
+        { tx: '0px',    ty: '155px',  rot: '-5deg' }
+      ];
+
+      allItems.slice(0, 16).forEach((item, idx) => {
+        const pos = positions[idx % positions.length];
+        const card = document.createElement('div');
+        card.className = 'tunnel-card flex flex-col justify-between';
+        card.style.setProperty('--tx', pos.tx);
+        card.style.setProperty('--ty', pos.ty);
+        card.style.setProperty('--rot', pos.rot);
+        card.style.animationDelay = `${idx * 0.14}s`;
+
+        const activeSrc = customMediaMap[item.id] || item.src;
+        let mediaHtml = '';
+        if (item.type === 'image') {
+          mediaHtml = `<img src="${activeSrc}" alt="${item.caption}" class="w-full h-full object-cover rounded-md" onerror="this.style.display='none'">`;
+        } else {
+          mediaHtml = `<div class="w-full h-full rounded-md overflow-hidden" style="background: linear-gradient(135deg, ${item.palette[0]}, ${item.palette[1]}); display:flex; align-items:center; justify-content:center; padding:8px; text-align:center;">
+            <span class="font-serif font-bold text-[11px] text-espresso-900 leading-tight">${item.caption}</span>
+          </div>`;
+        }
+
+        card.innerHTML = `
+          <div class="w-full h-full overflow-hidden rounded-md bg-butter-100">${mediaHtml}</div>
+          <div class="font-hand text-xs text-espresso-800 text-center mt-1 truncate">${item.date}</div>
+        `;
+        stage.appendChild(card);
+      });
+    }
+
+    let tunnelTimeout = null;
+    function startIntroTunnel() {
+      const overlay = document.getElementById('introTunnelOverlay');
+      overlay.classList.remove('tunnel-finished');
+      buildIntroTunnel();
+
+      clearTimeout(tunnelTimeout);
+      tunnelTimeout = setTimeout(() => {
+        finishIntroTunnel();
+      }, 3600);
+    }
+
+    function finishIntroTunnel() {
+      clearTimeout(tunnelTimeout);
+      document.getElementById('introTunnelOverlay').classList.add('tunnel-finished');
+    }
+
+    function replayIntroTunnel() {
+      startIntroTunnel();
+    }
+
+    // 4. RENDER NAVIGASI PIL & 9 BAB KENANGAN
+    function renderPage() {
+      const navContainer = document.getElementById('chapterNavPills');
+      const mainContainer = document.getElementById('chaptersContainer');
+
+      navContainer.innerHTML = chaptersData.map((ch) => `
+        <a href="#${ch.id}"
+          class="shrink-0 px-3 py-1 rounded-full bg-butter-50 hover:bg-blush-100 border border-espresso-800/15 text-espresso-800 font-medium transition-colors">
+          ${escapeHtml(ch.number)}
+        </a>
+      `).join('');
+
+      mainContainer.innerHTML = chaptersData.map((chapter, chIndex) => {
+        const tapeClass = chIndex % 2 === 0 ? 'washi-tape' : 'washi-tape washi-sage';
+        const chapterNumber = renderEditableField(
+          chapter.number,
+          'text-blush-400',
+          `updateChapterField(${chIndex}, 'number', this.value)`
+        );
+        const chapterBadge = renderEditableField(
+          chapter.badge,
+          'text-blush-400',
+          `updateChapterField(${chIndex}, 'badge', this.value)`
+        );
+        const chapterTitle = renderEditableField(
+          chapter.title,
+          'font-serif text-2xl sm:text-3xl font-bold text-espresso-900 leading-tight',
+          `updateChapterField(${chIndex}, 'title', this.value)`
+        );
+        const chapterStory = renderEditableField(
+          chapter.chapterStory,
+          'mt-2 text-xs sm:text-sm text-espresso-600 leading-relaxed',
+          `updateChapterField(${chIndex}, 'chapterStory', this.value)`,
+          true
+        );
+        const songEra = renderEditableField(
+          chapter.songEra,
+          'text-[10px] font-bold uppercase tracking-wider text-blush-400 truncate',
+          `updateChapterField(${chIndex}, 'songEra', this.value)`
+        );
+        const songTitle = renderEditableField(
+          chapter.songTitle,
+          'font-serif font-bold text-xs sm:text-sm text-espresso-900 truncate',
+          `updateChapterField(${chIndex}, 'songTitle', this.value)`
+        );
+
+        const cardsHtml = chapter.items.map((item, itemIdx) => {
+          const tiltClass = itemIdx % 3 === 0 ? 'sm:-rotate-1' : (itemIdx % 3 === 1 ? 'sm:rotate-1' : 'sm:-rotate-0.5');
+          const activeSrc = customMediaMap[item.id] || item.src;
+          const date = renderEditableField(
+            item.date,
+            'font-hand text-base text-blush-400 font-bold',
+            `updateItemField(${chIndex}, ${itemIdx}, 'date', this.value)`
+          );
+          const outfitTag = renderEditableField(
+            item.outfitTag,
+            'text-[10px] bg-butter-100 px-2 py-0.5 rounded-full border border-espresso-800/10 truncate max-w-[150px]',
+            `updateItemField(${chIndex}, ${itemIdx}, 'outfitTag', this.value)`
+          );
+          const caption = renderEditableField(
+            item.caption,
+            'font-serif font-bold text-base text-espresso-900 leading-snug',
+            `updateItemField(${chIndex}, ${itemIdx}, 'caption', this.value)`
+          );
+
+          let mediaContent = '';
+          if (item.type === 'video') {
+            mediaContent = `
+              <video src="${activeSrc}" controls playsinline class="w-full h-full object-cover rounded-xl"></video>
+            `;
+          } else {
+            mediaContent = `
+              <img src="${activeSrc}" alt="${item.caption}" loading="lazy"
+                class="w-full h-full object-cover rounded-xl"
+                onerror="this.parentElement.innerHTML = createIllustrativeArtwork(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+            `;
+          }
+
+          return `
+            <article class="polaroid-frame relative flex flex-col justify-between ${tiltClass}">
+              <div class="${tapeClass}"></div>
+
+              <!-- Media Container (Rasio 4:5 portrait ramah foto HP) -->
+              <div class="relative aspect-[4/4.3] w-full rounded-xl overflow-hidden bg-butter-100 border border-espresso-800/10 group">
+                ${mediaContent}
+
+                <!-- Overlay Tombol Ganti Foto/Video Saat Mode Edit Aktif -->
+                <button onclick="triggerMediaUpload('${item.id}')"
+                  class="${isEditMode ? 'flex' : 'hidden'} absolute inset-0 bg-espresso-900/65 hover:bg-espresso-900/75 text-butter-50 flex-col items-center justify-center gap-1.5 p-4 text-center transition-all cursor-pointer">
+                  <span class="text-2xl">${item.type === 'video' ? '🎬' : '📷'}</span>
+                  <span class="font-semibold text-xs sm:text-sm underline">
+                    Ganti ${item.type === 'video' ? 'Video' : 'Foto'} Ini
+                  </span>
+                </button>
+              </div>
+
+              <!-- Keterangan Polaroid & Cerita Kenapa Momen Ini Terjadi -->
+              <div class="pt-3 px-1 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-xs text-espresso-600 mb-1">
+                    <span>${date}</span>
+                    <span>${outfitTag}</span>
+                  </div>
+
+                  <h3>${caption}</h3>
+
+                  <!-- Kotak Cerita "Kenapa ini bisa terjadi" -->
+                  <div class="mt-2 bg-butter-50/90 rounded-xl p-2.5 border border-espresso-800/10">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-sage-500 mb-0.5">
+                      Cerita di balik momen ini:
+                    </div>
+                    ${isEditMode
+                      ? renderEditableField(item.whyItHappened, 'w-full text-xs text-espresso-800', `updateItemField(${chIndex}, ${itemIdx}, 'whyItHappened', this.value)`, true)
+                      : `<p class="text-xs text-espresso-800 leading-relaxed">${escapeHtml(item.whyItHappened)}</p>`
+                    }
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section id="${chapter.id}" class="chapter-reveal scrapbook-sheet p-5 sm:p-8 relative">
+            <!-- Header Bab & Pemutar Musik Era Tersebut -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-espresso-800/10">
+              <div class="max-w-xl">
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-blush-400 bg-blush-100 px-3 py-1 rounded-full mb-2">
+                  <span>${chapterNumber}</span>
+                  <span>•</span>
+                  <span>${chapterBadge}</span>
+                </div>
+                <h2>${chapterTitle}</h2>
+                <div>${chapterStory}</div>
+              </div>
+
+              <!-- Widget Pemutar Lagu Masa Ini -->
+              <div class="bg-butter-100/90 border border-espresso-800/15 rounded-2xl p-3.5 shrink-0 lg:w-80 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div id="disc-${chIndex}" class="w-11 h-11 rounded-full bg-espresso-900 border-2 border-blush-300 flex items-center justify-center shrink-0">
+                      <div class="w-4 h-4 rounded-full bg-butter-200 border border-espresso-800"></div>
+                    </div>
+                    <div class="truncate min-w-0">
+                      ${songEra}
+                      ${songTitle}
+                    </div>
+                  </div>
+
+                  <button onclick="playChapterMusic(${chIndex})" id="btn-play-${chIndex}"
+                    class="bg-blush-200 hover:bg-blush-300 text-espresso-900 font-bold text-xs px-3.5 py-2 rounded-xl border border-espresso-800/20 transition-all active:scale-95 shrink-0 cursor-pointer">
+                    ▶ Putar
+                  </button>
+                </div>
+                ${isEditMode ? `
+                  <div class="mt-3 space-y-2 border-t border-espresso-800/10 pt-3">
+                    <label class="block text-[10px] font-semibold text-espresso-800">
+                      URL / nama file audio
+                      <input value="${escapeHtml(chapter.audioSrc)}" oninput="updateChapterField(${chIndex}, 'audioSrc', this.value)"
+                        placeholder="contoh: lagu.mp3"
+                        class="mt-1 w-full text-xs bg-white border border-blush-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blush-300">
+                    </label>
+                    <label class="block text-[10px] font-semibold text-espresso-800">
+                      Tempo melodi (ms)
+                      <input type="number" min="100" max="2000" value="${chapter.melody.tempo}" oninput="updateChapterTempo(${chIndex}, this.value)"
+                        class="mt-1 w-full text-xs bg-white border border-blush-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blush-300">
+                    </label>
+                    <label class="block text-[10px] font-semibold text-espresso-800">
+                      Nada melodi (pisahkan dengan koma)
+                      <input value="${escapeHtml(chapter.melody.notes.join(', '))}" oninput="updateChapterNotes(${chIndex}, this.value)"
+                        class="mt-1 w-full text-xs bg-white border border-blush-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blush-300">
+                    </label>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Grid Kolase 2–3 Foto/Video Satu Tema Outfit & Lokasi -->
+            <div class="mt-6 grid grid-cols-1 ${chapter.items.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-6">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      observeChapters();
+      syncMusicUI();
+    }
+
+    // 5. FITUR EDIT CERITA & GANTI FOTO
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const btn = document.getElementById('toggleEditModeBtn');
+      const label = document.getElementById('editModeLabel');
+      const icon = document.getElementById('editModeIcon');
+
+      if (isEditMode) {
+        btn.classList.remove('bg-butter-50', 'text-espresso-800');
+        btn.classList.add('bg-sage-300', 'text-espresso-900', 'border-espresso-800');
+        icon.textContent = '✓';
+        label.textContent = 'Selesai Edit';
+        showToast('Mode Edit aktif. Ubah teks, lagu, atau media langsung di halaman.');
+      } else {
+        btn.classList.add('bg-butter-50', 'text-espresso-800');
+        btn.classList.remove('bg-sage-300', 'text-espresso-900', 'border-espresso-800');
+        icon.textContent = '✎';
+        label.textContent = 'Mode Edit Semua Konten';
+        saveChapterChanges();
+        showToast('Perubahan tersimpan di browser ini.');
+      }
+      renderPageCopy();
+      renderPage();
+    }
+
+    function triggerMediaUpload(itemId) {
+      pendingTargetItemId = itemId;
+      document.getElementById('mediaPickerInput').click();
+    }
+
+    document.getElementById('mediaPickerInput').addEventListener('change', async function(e) {
+      const file = e.target.files[0];
+      if (!file || !pendingTargetItemId) return;
+
+      const itemId = pendingTargetItemId;
+      try {
+        await storeCustomMedia(itemId, file);
+        const item = chaptersData.flatMap(chapter => chapter.items).find(entry => entry.id === itemId);
+        if (!item) throw new Error(`Media target tidak ditemukan: ${itemId}`);
+
+        if (customMediaMap[itemId]) URL.revokeObjectURL(customMediaMap[itemId]);
+        customMediaMap[itemId] = URL.createObjectURL(file);
+        item.type = file.type.startsWith('video/') ? 'video' : 'image';
+        item.customMedia = true;
+        saveChapterChanges();
+        renderPage();
+        showToast('Media tersimpan di browser ini.');
+      } catch (error) {
+        console.error('Gagal menyimpan media.', error);
+        showToast('Media gagal disimpan. Coba foto/video yang lebih kecil.');
+      } finally {
+        pendingTargetItemId = null;
+        e.target.value = '';
+      }
+    });
+
+    function saveChapterChanges() {
+      try {
+        localStorage.setItem('kita_scrapbook_v2', JSON.stringify(chaptersData));
+      } catch (error) {
+        console.error('Gagal menyimpan perubahan cerita.', error);
+        showToast('Perubahan teks gagal disimpan di browser.');
+      }
+    }
+
+    function updatePageCopy(key, value) {
+      if (!Object.prototype.hasOwnProperty.call(DEFAULT_PAGE_COPY, key)) return;
+      pageCopy[key] = value;
+      try {
+        localStorage.setItem('kita_page_copy_v1', JSON.stringify(pageCopy));
+      } catch (error) {
+        console.error('Gagal menyimpan teks halaman.', error);
+        showToast('Perubahan teks halaman gagal disimpan.');
+      }
+    }
+
+    function updateChapterField(chIndex, field, value) {
+      const allowedFields = ['number', 'badge', 'title', 'chapterStory', 'songTitle', 'songEra', 'audioSrc'];
+      const chapter = chaptersData[chIndex];
+      if (!chapter || !allowedFields.includes(field)) return;
+      chapter[field] = value;
+      saveChapterChanges();
+    }
+
+    function updateChapterTempo(chIndex, value) {
+      const tempo = Number(value);
+      if (!chaptersData[chIndex] || !Number.isFinite(tempo) || tempo < 100 || tempo > 2000) return;
+      chaptersData[chIndex].melody.tempo = tempo;
+      saveChapterChanges();
+    }
+
+    function updateChapterNotes(chIndex, value) {
+      const notes = value.split(',').map(note => Number(note.trim()));
+      if (!chaptersData[chIndex] || !notes.length || notes.some(note => !Number.isFinite(note) || note <= 0 || note > 20000)) return;
+      chaptersData[chIndex].melody.notes = notes;
+      saveChapterChanges();
+    }
+
+    function updateItemField(chIndex, itemIdx, field, value) {
+      const allowedFields = ['caption', 'date', 'outfitTag', 'whyItHappened'];
+      const item = chaptersData[chIndex]?.items[itemIdx];
+      if (!item || !allowedFields.includes(field)) return;
+      item[field] = value;
+      saveChapterChanges();
+    }
+
+    async function resetAllCustomizations() {
+      try {
+        await clearStoredMedia();
+      } catch (error) {
+        console.error('Gagal menghapus media tersimpan.', error);
+        showToast('Media tersimpan gagal dihapus.');
+        return;
+      }
+
+      localStorage.removeItem('kita_scrapbook_v2');
+      localStorage.removeItem('kita_page_copy_v1');
+      Object.values(customMediaMap).forEach(URL.revokeObjectURL);
+      chaptersData = JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
+      pageCopy = { ...DEFAULT_PAGE_COPY };
+      customMediaMap = {};
+      isEditMode = false;
+      document.getElementById('toggleEditModeBtn').classList.add('bg-butter-50', 'text-espresso-800');
+      document.getElementById('toggleEditModeBtn').classList.remove('bg-sage-300', 'text-espresso-900', 'border-espresso-800');
+      document.getElementById('editModeIcon').textContent = '✎';
+      document.getElementById('editModeLabel').textContent = 'Mode Edit Semua Konten';
+      renderPageCopy();
+      renderPage();
+      showToast('Semua konten dikembalikan ke pengaturan awal.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotice');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    }
+
+    // 6. PEMUTAR MUSIK (Mendukung File MP3 Asli + Fallback Melodi Lembut)
+    let htmlAudio = new Audio();
+    let audioCtx = null;
+    let activeChapterIdx = null;
+    let isPlaying = false;
+    let loopInterval = null;
+
+    function playGentleNote(freq, durationSec) {
+      if (!freq || !audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + durationSec);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + durationSec);
+    }
+
+    function stopMusicLoop() {
+      htmlAudio.pause();
+      htmlAudio.currentTime = 0;
+      if (loopInterval) {
+        clearInterval(loopInterval);
+        loopInterval = null;
+      }
+      isPlaying = false;
+      syncMusicUI();
+    }
+
+    function startSynthLoop(melody) {
+      const { tempo, notes } = melody;
+      let step = 0;
+      playGentleNote(notes[0], 0.85);
+      step = 1;
+
+      loopInterval = setInterval(() => {
+        const note = notes[step % notes.length];
+        playGentleNote(note, 0.85);
+        step++;
+      }, tempo);
+    }
+
+    function playChapterMusic(chIndex) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (activeChapterIdx === chIndex && isPlaying) {
+        stopMusicLoop();
+        return;
+      }
+
+      stopMusicLoop();
+      activeChapterIdx = chIndex;
+      isPlaying = true;
+
+      const chapter = chaptersData[chIndex];
+      if (chapter.audioSrc) {
+        htmlAudio.src = chapter.audioSrc;
+        htmlAudio.loop = true;
+        htmlAudio.play().catch(() => startSynthLoop(chapter.melody));
+      } else {
+        startSynthLoop(chapter.melody);
+      }
+
+      syncMusicUI();
+    }
+
+    function toggleCurrentAudio() {
+      if (activeChapterIdx === null) {
+        playChapterMusic(0);
+      } else {
+        playChapterMusic(activeChapterIdx);
+      }
+    }
+
+    function syncMusicUI() {
+      chaptersData.forEach((_, idx) => {
+        const disc = document.getElementById(`disc-${idx}`);
+        const btn = document.getElementById(`btn-play-${idx}`);
+        if (!disc || !btn) return;
+
+        if (activeChapterIdx === idx && isPlaying) {
+          disc.classList.add('vinyl-spin');
+          btn.textContent = '❚❚ Jeda';
+          btn.classList.add('bg-blush-300');
+        } else {
+          disc.classList.remove('vinyl-spin');
+          btn.textContent = '▶ Putar';
+          btn.classList.remove('bg-blush-300');
+        }
+      });
+
+      const stickyBar = document.getElementById('stickyPlayerBar');
+      const stickyVinyl = document.getElementById('stickyVinyl');
+      const stickyEq = document.getElementById('stickyEq');
+      const stickyPlayBtn = document.getElementById('stickyPlayBtn');
+
+      if (activeChapterIdx !== null) {
+        const ch = chaptersData[activeChapterIdx];
+        stickyBar.classList.remove('translate-y-28');
+        document.getElementById('stickyChapterTag').textContent = `${ch.number} • ${ch.songEra}`;
+        document.getElementById('stickySongTitle').textContent = ch.songTitle;
+
+        if (isPlaying) {
+          stickyVinyl.classList.add('vinyl-spin');
+          stickyEq.classList.add('eq-playing');
+          stickyPlayBtn.textContent = '❚❚ Jeda';
+        } else {
+          stickyVinyl.classList.remove('vinyl-spin');
+          stickyEq.classList.remove('eq-playing');
+          stickyPlayBtn.textContent = '▶ Lanjut';
+        }
+      }
+    }
+
+    // 7. SCROLL REVEAL OBSERVER
+    function observeChapters() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.chapter-reveal').forEach(el => observer.observe(el));
+    }
+
+    window.onload = async function() {
+      try {
+        await loadStoredMedia();
+      } catch (error) {
+        console.error('Gagal memuat media yang disimpan.', error);
+        showToast('Media lokal tidak dapat dimuat di browser ini.');
+      }
+      renderPageCopy();
+      renderPage();
+      startIntroTunnel();
+    };
+  </script>
+</body>
+</html>
